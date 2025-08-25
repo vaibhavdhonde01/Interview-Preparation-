@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewPrep - Master Your Coding Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Fix for select elements and input visibility */
+        select, input {
+            color: #333 !important;
+            background: white !important;
+        }
+
+        select option {
+            color: #333 !important;
+            background: white !important;
+        }
+
+        .quiz-controls select, .problem-filters select {
+            color: #333 !important;
+            background: white !important;
+            border: 2px solid #667eea !important;
+            padding: 0.8rem 1.5rem;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-content {
+            padding: 2rem;
+        }
+
+        /* Topics Grid */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .topic-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .topic-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.2rem;
+        }
+
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+
+        /* Quiz Section */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e7ebff;
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        /* Problem Section */
+        .problem-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .problem-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .problem-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .problem-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Tracking */
+        .progress-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .topics-grid { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        .shape:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 120px; height: 120px; left: 80%; animation-delay: -5s; }
+        .shape:nth-child(3) { width: 60px; height: 60px; left: 50%; animation-delay: -10s; }
+        .shape:nth-child(4) { width: 100px; height: 100px; left: 20%; animation-delay: -15s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">InterviewPrep</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#topics" class="nav-link">Topics</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li><a href="#problems" class="nav-link">Problems</a></li>
+                <li><a href="#progress" class="nav-link">Progress</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Home Section -->
+            <section id="home" class="content-section active">
+                <div class="hero">
+                    <h1>Master Your Coding Journey</h1>
+                    <p>Comprehensive DSA preparation with interactive quizzes, curated problems, and progress tracking</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary" onclick="showSection('topics')">Start Learning</button>
+                        <button class="btn btn-primary" onclick="showSection('quiz')">Take Quiz</button>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h2>Your Progress Overview</h2>
+                    <div class="progress-stats">
+                        <div class="stat-card">
+                            <span class="stat-number" id="solved-count">0</span>
+                            <div class="stat-label">Problems Solved</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="quiz-score">0</span>
+                            <div class="stat-label">Quiz Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="streak-count">0</span>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="topics-mastered">0</span>
+                            <div class="stat-label">Topics Mastered</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Topics Section -->
+            <section id="topics" class="content-section">
+                <div class="section-header">
+                    <h2>DSA Topics</h2>
+                    <p>Master each topic step by step</p>
+                </div>
+                <div class="section-content">
+                    <div class="topics-grid" id="topics-grid">
+                        <!-- Topics will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="content-section">
+                <div class="section-header">
+                    <h2>Interactive Quiz</h2>
+                    <p>Test your knowledge with curated questions</p>
+                </div>
+                <div class="section-content">
+                    <div class="quiz-container">
+                        <div class="quiz-controls" style="text-align: center; margin-bottom: 2rem;">
+                            <select id="quiz-topic" style="padding: 1rem 2rem; margin-right: 1rem; border-radius: 25px; border: 2px solid #667eea; background: white; color: #333; font-size: 1rem;">
+                                <option value="">Select Topic</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                        </div>
+                        <div id="quiz-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problems Section -->
+            <section id="problems" class="content-section">
+                <div class="section-header">
+                    <h2>Practice Problems</h2>
+                    <p>Curated problems from top coding platforms</p>
+                </div>
+                <div class="section-content">
+                    <div class="problem-filters" style="text-align: center; margin-bottom: 2rem;">
+                        <select id="difficulty-filter" style="padding: 1rem 2rem; margin: 0.5rem; border-radius: 25px; border: 2px solid #667eea; background: white; color: #333; font-size: 1rem;">
+                            <option value="">All Difficulties</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                        <select id="topic-filter" style="padding: 1rem 2rem; margin: 0.5rem; border-radius: 25px; border: 2px solid #667eea; background: white; color: #333; font-size: 1rem;">
+                            <option value="">All Topics</option>
+                        </select>
+                    </div>
+                    <div class="problem-list" id="problem-list">
+                        <!-- Problems will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress" class="content-section">
+                <div class="section-header">
+                    <h2>Your Progress</h2>
+                    <p>Track your learning journey</p>
+                </div>
+                <div class="section-content">
+                    <div class="progress-details">
+                        <h3>Detailed Statistics</h3>
+                        <div id="progress-charts">
+                            <!-- Progress visualization will be added here -->
+                            <div class="topics-grid">
+                                <div class="topic-card">
+                                    <h3>Arrays & Strings</h3>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%;"></div>
+                                    </div>
+                                    <p>15/20 problems solved</p>
+                                </div>
+                                <div class="topic-card">
+                                    <h3>Linked Lists</h3>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 50%;"></div>
+                                    </div>
+                                    <p>8/16 problems solved</p>
+                                </div>
+                                <div class="topic-card">
+                                    <h3>Trees & Graphs</h3>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%;"></div>
+                                    </div>
+                                    <p>6/20 problems solved</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Data Structure for DSA Topics
+        const dsaTopics = [
+            {
+                name: "Arrays & Strings",
+                description: "Master array manipulation and string processing techniques",
+                difficulty: ["easy", "medium", "hard"],
+                problems: 25,
+                icon: "📊"
+            },
+            {
+                name: "Linked Lists",
+                description: "Understand pointer manipulation and linked data structures",
+                difficulty: ["easy", "medium"],
+                problems: 16,
+                icon: "🔗"
+            },
+            {
+                name: "Stacks & Queues",
+                description: "Learn LIFO and FIFO data structure implementations",
+                difficulty: ["easy", "medium"],
+                problems: 18,
+                icon: "📚"
+            },
+            {
+                name: "Trees & Binary Search Trees",
+                description: "Master tree traversals and BST operations",
+                difficulty: ["medium", "hard"],
+                problems: 22,
+                icon: "🌳"
+            },
+            {
+                name: "Graphs",
+                description: "Explore graph algorithms like DFS, BFS, and shortest paths",
+                difficulty: ["medium", "hard"],
+                problems: 20,
+                icon: "🕸️"
+            },
+            {
+                name: "Dynamic Programming",
+                description: "Optimize solutions using memoization and tabulation",
+                difficulty: ["medium", "hard"],
+                problems: 30,
+                icon: "⚡"
+            },
+            {
+                name: "Sorting & Searching",
+                description: "Implement and analyze various sorting algorithms",
+                difficulty: ["easy", "medium", "hard"],
+                problems: 15,
+                icon: "🔍"
+            },
+            {
+                name: "Hash Tables",
+                description: "Utilize hash maps for efficient data retrieval",
+                difficulty: ["easy", "medium"],
+                problems: 12,
+                icon: "#️⃣"
+            }
+        ];
+
+        // Sample Problems Data
+        const problems = [
+            {
+                title: "Two Sum",
+                description: "Given an array of integers, return indices of two numbers that add up to a specific target.",
+                difficulty: "easy",
+                topic: "Arrays & Strings",
+                tags: ["array", "hash-table"],
+                solved: false
+            },
+            {
+                title: "Longest Palindromic Substring",
+                description: "Find the longest palindromic substring in a given string.",
+                difficulty: "medium",
+                topic: "Arrays & Strings",
+                tags: ["string", "dynamic-programming"],
+                solved: false
+            },
+            {
+                title: "Reverse Linked List",
+                description: "Reverse a singly linked list iteratively and recursively.",
+                difficulty: "easy",
+                topic: "Linked Lists",
+                tags: ["linked-list", "recursion"],
+                solved: false
+            },
+            {
+                title: "Binary Tree Level Order Traversal",
+                description: "Return the level order traversal of a binary tree's nodes' values.",
+                difficulty: "medium",
+                topic: "Trees & Binary Search Trees",
+                tags: ["tree", "bfs"],
+                solved: false
+            },
+            {
+                title: "Coin Change",
+                description: "Find the fewest number of coins needed to make up a given amount.",
+                difficulty: "medium",
+                topic: "Dynamic Programming",
+                tags: ["dynamic-programming"],
+                solved: false
+            }
+        ];
+
+        // Quiz Questions Data
+        const quizQuestions = {
+            "Arrays & Strings": [
+                {
+                    question: "What is the time complexity of accessing an element in an array by index?",
+                    options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+                    correct: 0,
+                    explanation: "Array elements can be accessed directly using their index in constant time."
+                },
+                {
+                    question: "Which string matching algorithm has O(m+n) time complexity?",
+                    options: ["Naive approach", "KMP algorithm", "Boyer-Moore", "Rabin-Karp"],
+                    correct: 1,
+                    explanation: "KMP (Knuth-Morris-Pratt) algorithm achieves O(m+n) time complexity."
+                }
+            ],
+            "Linked Lists": [
+                {
+                    question: "What is the space complexity of reversing a linked list iteratively?",
+                    options: ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+                    correct: 2,
+                    explanation: "Iterative reversal only uses a constant amount of extra space."
+                }
+            ],
+            "Dynamic Programming": [
+                {
+                    question: "What is the main principle behind dynamic programming?",
+                    options: ["Divide and conquer", "Optimal substructure", "Greedy choice", "Backtracking"],
+                    correct: 1,
+                    explanation: "Dynamic programming relies on optimal substructure and overlapping subproblems."
+                }
+            ]
+        };
+
+        // Global Variables
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+        let userStats = {
+            solvedProblems: 0,
+            quizScore: 0,
+            streak: 0,
+            topicsMastered: 0
+        };
+
+        // Navigation Functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+        }
+
+        // Initialize the website
+        function init() {
+            renderTopics();
+            renderProblems();
+            populateFilters();
+            updateStats();
+            setupEventListeners();
+        }
+
+        // Render DSA Topics
+        function renderTopics() {
+            const topicsGrid = document.getElementById('topics-grid');
+            topicsGrid.innerHTML = dsaTopics.map(topic => `
+                <div class="topic-card" onclick="selectTopic('${topic.name}')">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">${topic.icon}</div>
+                    <h3>${topic.name}</h3>
+                    <p>${topic.description}</p>
+                    <div>
+                        ${topic.difficulty.map(diff => `<span class="difficulty-badge ${diff}">${diff}</span>`).join('')}
+                    </div>
+                    <p style="margin-top: 1rem; font-weight: 600;">${topic.problems} Problems</p>
+                </div>
+            `).join('');
+        }
+
+        // Render Problems
+        function renderProblems(filteredProblems = problems) {
+            const problemList = document.getElementById('problem-list');
+            problemList.innerHTML = filteredProblems.map((problem, index) => `
+                <div class="problem-card ${problem.solved ? 'solved' : ''}" onclick="toggleProblemSolved(${index})">
+                    <div class="problem-title">${problem.title}</div>
+                    <div class="problem-description">${problem.description}</div>
+                    <div class="problem-meta">
+                        <div class="tags">
+                            ${problem.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <div>
+                            <span class="difficulty-badge ${problem.difficulty}">${problem.difficulty}</span>
+                            <span class="tag">${problem.topic}</span>
+                            ${problem.solved ? '<span class="tag" style="background: #28a745; color: white;">✓ Solved</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Populate Filter Options
+        function populateFilters() {
+            const topicFilter = document.getElementById('topic-filter');
+            const quizTopicSelect = document.getElementById('quiz-topic');
+            
+            dsaTopics.forEach(topic => {
+                topicFilter.innerHTML += `<option value="${topic.name}">${topic.name}</option>`;
+                quizTopicSelect.innerHTML += `<option value="${topic.name}">${topic.name}</option>`;
+            });
+        }
+
+        // Quiz Functions
+        function startQuiz() {
+            const selectedTopic = document.getElementById('quiz-topic').value;
+            if (!selectedTopic) {
+                alert('Please select a topic first!');
+                return;
+            }
+
+            currentQuiz = quizQuestions[selectedTopic];
+            if (!currentQuiz || currentQuiz.length === 0) {
+                alert('No questions available for this topic yet!');
+                return;
+            }
+
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            if (!currentQuiz || currentQuestionIndex >= currentQuiz.length) {
+                showQuizResults();
+                return;
+            }
+
+            const question = currentQuiz[currentQuestionIndex];
+            const quizContent = document.getElementById('quiz-content');
+            
+            quizContent.innerHTML = `
+                <div class="question-card">
+                    <div class="question">Question ${currentQuestionIndex + 1} of ${currentQuiz.length}</div>
+                    <div class="question">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option" onclick="selectAnswer(${index})" data-index="${index}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-primary" onclick="nextQuestion()" style="margin-top: 1rem; display: none;" id="next-btn">Next Question</button>
+                </div>
+            `;
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = currentQuiz[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            
+            // Remove previous selections
+            options.forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+
+            // Mark correct and incorrect answers
+            options[question.correct].classList.add('correct');
+            if (selectedIndex !== question.correct) {
+                options[selectedIndex].classList.add('incorrect');
+            } else {
+                quizScore++;
+            }
+
+            options[selectedIndex].classList.add('selected');
+
+            // Show explanation and next button
+            const questionCard = document.querySelector('.question-card');
+            questionCard.innerHTML += `
+                <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                    <strong>Explanation:</strong> ${question.explanation}
+                </div>
+            `;
+
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            renderQuizQuestion();
+        }
+
+        function showQuizResults() {
+            const quizContent = document.getElementById('quiz-content');
+            const percentage = Math.round((quizScore / currentQuiz.length) * 100);
+            
+            quizContent.innerHTML = `
+                <div class="question-card" style="text-align: center;">
+                    <h2>Quiz Complete!</h2>
+                    <div style="font-size: 4rem; margin: 2rem 0;">🎉</div>
+                    <div class="stat-number" style="font-size: 3rem; color: #667eea;">${percentage}%</div>
+                    <p>You scored ${quizScore} out of ${currentQuiz.length} questions correctly!</p>
+                    <button class="btn btn-primary" onclick="startQuiz()">Retake Quiz</button>
+                    <button class="btn btn-primary" onclick="showSection('topics')">Back to Topics</button>
+                </div>
+            `;
+
+            // Update user stats
+            userStats.quizScore = Math.max(userStats.quizScore, percentage);
+            updateStats();
+        }
+
+        // Problem Management Functions
+        function toggleProblemSolved(index) {
+            problems[index].solved = !problems[index].solved;
+            renderProblems();
+            updateSolvedCount();
+        }
+
+        function updateSolvedCount() {
+            userStats.solvedProblems = problems.filter(p => p.solved).length;
+            updateStats();
+        }
+
+        function selectTopic(topicName) {
+            showSection('problems');
+            document.getElementById('topic-filter').value = topicName;
+            filterProblems();
+        }
+
+        // Filter Functions
+        function filterProblems() {
+            const difficultyFilter = document.getElementById('difficulty-filter').value;
+            const topicFilter = document.getElementById('topic-filter').value;
+
+            let filteredProblems = problems;
+
+            if (difficultyFilter) {
+                filteredProblems = filteredProblems.filter(p => p.difficulty === difficultyFilter);
+            }
+
+            if (topicFilter) {
+                filteredProblems = filteredProblems.filter(p => p.topic === topicFilter);
+            }
+
+            renderProblems(filteredProblems);
+        }
+
+        // Statistics Update
+        function updateStats() {
+            document.getElementById('solved-count').textContent = userStats.solvedProblems;
+            document.getElementById('quiz-score').textContent = userStats.quizScore + '%';
+            document.getElementById('streak-count').textContent = userStats.streak;
+            document.getElementById('topics-mastered').textContent = userStats.topicsMastered;
+        }
+
+        // Event Listeners Setup
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = link.getAttribute('href').substring(1);
+                    showSection(sectionId);
+                });
+            });
+
+            // Filters
+            document.getElementById('difficulty-filter').addEventListener('change', filterProblems);
+            document.getElementById('topic-filter').addEventListener('change', filterProblems);
+
+            // Smooth scroll for better UX
+            document.addEventListener('scroll', () => {
+                const header = document.querySelector('.header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.15)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.1)';
+                }
+            });
+        }
+
+        // Additional Interactive Features
+        function addProblemToFavorites(index) {
+            problems[index].favorite = !problems[index].favorite;
+            renderProblems();
+        }
+
+        function searchProblems() {
+            const searchTerm = document.getElementById('problem-search').value.toLowerCase();
+            const filteredProblems = problems.filter(problem => 
+                problem.title.toLowerCase().includes(searchTerm) ||
+                problem.description.toLowerCase().includes(searchTerm) ||
+                problem.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+            renderProblems(filteredProblems);
+        }
+
+        // Simulate daily streak
+        function updateStreak() {
+            const lastVisit = localStorage.getItem('lastVisit');
+            const today = new Date().toDateString();
+            
+            if (lastVisit !== today) {
+                userStats.streak++;
+                localStorage.setItem('lastVisit', today);
+                updateStats();
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        showSection('home');
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        showSection('topics');
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        showSection('quiz');
+                        break;
+                    case '4':
+                        e.preventDefault();
+                        showSection('problems');
+                        break;
+                    case '5':
+                        e.preventDefault();
+                        showSection('progress');
+                        break;
+                }
+            }
+        });
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            updateStreak();
+            
+            // Add some demo progress
+            setTimeout(() => {
+                userStats.streak = 5;
+                userStats.topicsMastered = 2;
+                updateStats();
+            }, 1000);
+        });
+
+        // Additional CSS for progress bars
+        const additionalCSS = `
+            .progress-bar {
+                width: 100%;
+                height: 8px;
+                background: #e9ecef;
+                border-radius: 4px;
+                overflow: hidden;
+                margin: 1rem 0;
+            }
+
+            .progress-fill {
+                height: 100%;
+                background: linear-gradient(45deg, #667eea, #764ba2);
+                border-radius: 4px;
+                transition: width 0.5s ease;
+            }
+
+            .problem-search {
+                width: 100%;
+                padding: 1rem;
+                border: 2px solid #e9ecef;
+                border-radius: 25px;
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+                transition: all 0.3s ease;
+            }
+
+            .problem-search:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.1);
+            }
+
+            .floating-btn {
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+                border: none;
+                border-radius: 50%;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                transition: all 0.3s ease;
+                z-index: 1000;
+            }
+
+            .floating-btn:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            }
+
+            .tooltip {
+                position: relative;
+            }
+
+            .tooltip:hover::after {
+                content: attr(data-tooltip);
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #333;
+                color: white;
+                padding: 0.5rem 1rem;
+                border-radius: 5px;
+                font-size: 0.9rem;
+                white-space: nowrap;
+                z-index: 1000;
+            }
+
+            .celebration {
+                animation: celebrate 0.6s ease;
+            }
+
+            @keyframes celebrate {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+            }
+
+            .mastery-badge {
+                position: absolute;
+                top: -10px;
+                right: -10px;
+                background: #ffd700;
+                color: #333;
+                border-radius: 50%;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                font-weight: bold;
+                box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            }
+        `;
+
+        // Add the additional CSS to the page
+        const style = document.createElement('style');
+        style.textContent = additionalCSS;
+        document.head.appendChild(style);
+
+    </script>
+
+    <!-- Add Search Box to Problems Section -->
+    <script>
+        // Add search functionality to problems section
+        document.addEventListener('DOMContentLoaded', () => {
+            const problemsSection = document.querySelector('#problems .section-content');
+            const searchHTML = `
+                <div class="problem-filters" style="margin-bottom: 2rem;">
+                    <input type="text" id="problem-search" class="problem-search" placeholder="Search problems by title, description, or tags...">
+                </div>
+            `;
+            
+            problemsSection.insertAdjacentHTML('afterbegin', searchHTML);
+            
+            // Add search event listener
+            document.getElementById('problem-search').addEventListener('input', searchProblems);
+        });
+
+        // Add floating action button for quick actions
+        document.body.insertAdjacentHTML('beforeend', `
+            <button class="floating-btn tooltip" data-tooltip="Quick Start Quiz" onclick="showSection('quiz')">
+                🚀
+            </button>
+        `);
+
+        // Enhanced problem rendering with favorites and mastery
+        function renderProblems(filteredProblems = problems) {
+            const problemList = document.getElementById('problem-list');
+            problemList.innerHTML = filteredProblems.map((problem, index) => `
+                <div class="problem-card ${problem.solved ? 'solved' : ''}" style="position: relative;">
+                    ${problem.solved ? '<div class="mastery-badge">✓</div>' : ''}
+                    <div class="problem-title">${problem.title}</div>
+                    <div class="problem-description">${problem.description}</div>
+                    <div class="problem-meta">
+                        <div class="tags">
+                            ${problem.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <div>
+                            <span class="difficulty-badge ${problem.difficulty}">${problem.difficulty}</span>
+                            <span class="tag">${problem.topic}</span>
+                            <button class="btn" style="padding: 0.5rem 1rem; margin-left: 1rem;" onclick="toggleProblemSolved(${index})">
+                                ${problem.solved ? 'Mark Unsolved' : 'Mark Solved'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add celebration effect when marking problems as solved
+        function toggleProblemSolved(index) {
+            problems[index].solved = !problems[index].solved;
+            
+            if (problems[index].solved) {
+                // Celebration effect
+                const card = document.querySelectorAll('.problem-card')[index];
+                card.classList.add('celebration');
+                setTimeout(() => card.classList.remove('celebration'), 600);
+            }
+            
+            renderProblems();
+            updateSolvedCount();
+        }
+
+        // Add motivational messages
+        const motivationalMessages = [
+            "Great job! Keep the momentum going! 🚀",
+            "You're on fire! 🔥",
+            "Fantastic progress! 🌟",
+            "Keep pushing forward! 💪",
+            "You're becoming a coding master! ⭐"
+        ];
+
+        function showMotivationalMessage() {
+            const message = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 2rem;
+                background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 25px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                z-index: 1001;
+                animation: slideInRight 0.5s ease, fadeOut 0.5s ease 3s both;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 4000);
+        }
+
+        // Add slide in animation for notifications
+        const notificationCSS = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: translateX(100%);
+                }
+            }
+        `;
+
+        const notificationStyle = document.createElement('style');
+        notificationStyle.textContent = notificationCSS;
+        document.head.appendChild(notificationStyle);
+
+        // Show motivational message when solving problems
+        const originalToggleProblemSolved = toggleProblemSolved;
+        toggleProblemSolved = function(index) {
+            const wasSolved = problems[index].solved;
+            originalToggleProblemSolved(index);
+            
+            if (!wasSolved && problems[index].solved) {
+                setTimeout(showMotivationalMessage, 300);
+            }
+        };
+    </script>
+</body>
+</html>
